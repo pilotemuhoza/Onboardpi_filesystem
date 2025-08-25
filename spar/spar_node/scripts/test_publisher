@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+
+import rospy
+from depthai_publisher.msg import target_msgs
+import tf2_ros
+from geometry_msgs.msg import TransformStamped
+
+def publish_test_detection(target_id, target_type, x, y):
+    """Publish a test detection with transform and target_msgs"""
+    pub = rospy.Publisher('/emulated_uav/target_found', target_msgs, queue_size=10)
+    tfbr = tf2_ros.TransformBroadcaster()
+    
+    # Wait a moment for publisher setup
+    rospy.sleep(0.5)
+    
+    # Publish transform
+    time_found = rospy.Time.now()
+    t = TransformStamped()
+    t.header.stamp = time_found
+    t.header.frame_id = "camera"
+    
+    if target_id < 0:
+        t.child_frame_id = f"target_{target_type}"
+    else:
+        t.child_frame_id = f"aruco_{target_id}"
+    
+    t.transform.translation.x = -x
+    t.transform.translation.y = y
+    t.transform.translation.z = 1.35
+    t.transform.rotation.w = 1.0
+    t.transform.rotation.x = 0.0
+    t.transform.rotation.y = 0.0
+    t.transform.rotation.z = 0.0
+    
+    tfbr.sendTransform(t)
+    
+    # Publish target_msgs
+    target_msg = target_msgs()
+    target_msg.header.stamp = time_found
+    target_msg.header.frame_id = "camera"
+    target_msg.target_id = target_id
+    target_msg.target_type = target_type
+    
+    pub.publish(target_msg)
+    rospy.loginfo(f"Published {target_type} ID:{target_id} at ({x},{y})")
+
+def main():
+    rospy.init_node('simple_test_publisher', anonymous=True)
+    rospy.sleep(2)  # Wait for system setup
+    
+    # Test Human (should only publish once)
+    rospy.loginfo("=== Testing Human Detection ===")
+    publish_test_detection(-1, "human", 1.0, 0.5)
+    rospy.sleep(2)
+    
+    publish_test_detection(-1, "human", 1.2, 0.7)  # Should be filtered by YOLO
+    rospy.sleep(2)
+    
+    # Test Bag (should only publish once)  
+    rospy.loginfo("=== Testing Bag Detection ===")
+    publish_test_detection(-2, "bag", -1.0, 1.0)
+    rospy.sleep(2)
+    
+    publish_test_detection(-2, "bag", -0.8, 1.2)  # Should be filtered by YOLO
+    rospy.sleep(2)
+    
+    # Test ArUco (world-frame filtering)
+    rospy.loginfo("=== Testing ArUco Detection ===")
+    publish_test_detection(42, "aruco", 0.5, -1.5)  # First detection
+    rospy.sleep(2)
+    
+    publish_test_detection(42, "aruco", 0.55, -1.45)  # Same world location - should be filtered
+    rospy.sleep(2)
+    
+    publish_test_detection(42, "aruco", 1.0, -1.0)  # Moved >0.15m - should publish
+    rospy.sleep(2)
+    
+    publish_test_detection(69, "aruco", -0.5, -1.5)  # Different ID - should publish
+    rospy.sleep(2)
+    
+    rospy.loginfo("Test complete!")
+
+if __name__ == '__main__':
+    main()

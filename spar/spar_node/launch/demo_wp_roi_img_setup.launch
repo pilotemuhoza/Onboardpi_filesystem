@@ -1,0 +1,13 @@
+<launch>
+    <!-- TF2 Listener with Visualization -->
+    <node pkg="spar_node" type="tf2_listener_target_mod" name="tf2_listener_target_mod" output="screen"/>
+
+    <!-- TF2 Broadcaster Frames -->
+    <node pkg="spar_node" type="tf2_broadcaster_frames" name="tf2_broadcaster_frames" output="screen"/>
+
+    <!-- YOLO Detector / Main API -->
+    <node pkg="depthai_publisher" type="main_api_wip2.py" name="main_api_wip2" output="screen" />
+
+    <!-- ArUco Detector Subscriber -->
+    <node pkg="depthai_publisher" type="aruco_subscriber.py" name="aruco_subscriber" output="screen" />
+</launch>

@@ -1,0 +1,90 @@
+#!/usr/bin/env python
+
+import math
+
+import rospy
+import tf2_ros
+from std_msgs.msg import Time
+from geometry_msgs.msg import TransformStamped, PoseStamped
+
+# Import your custom messages - both should work now
+from depthai_publisher.msg import target_msgs
+from spar_msgs.msg import targetROI
+
+tfBuffer = None
+tfln = None
+pub_roi = None
+
+def callback_target_found(msg_in):
+    # We received a target_msgs message
+    target_id = msg_in.target_id
+    target_type = msg_in.target_type
+    timestamp = msg_in.header.stamp
+    
+    rospy.loginfo(f"Target found - ID: {target_id}, Type: {target_type}")
+    
+    # Attempt to find the transformation
+    try:
+        # Lookup transform from "map" to "target" at the specified timestamp,
+        # and allow for 0.5 seconds to collect any additionally needed data
+        t = tfBuffer.lookup_transform("map", "target", timestamp, rospy.Duration(0.5))
+
+        # Dump information to screen
+        rospy.loginfo(f"Found target (ID: {target_id}) at the following location in the world:")
+        rospy.loginfo("[x: %0.2f; y: %0.2f; z: %0.2f]" % (t.transform.translation.x,
+                                                          t.transform.translation.y,
+                                                          t.transform.translation.z))
+  
+        rospy.loginfo(f"Sending ROI for target {target_id} to target found coordinates...")
+        
+        # Create the pose data
+        pose = PoseStamped()
+        pose.header.stamp = rospy.Time.now()
+        pose.header.frame_id = "map"  # Important: specify the frame
+        
+        pose.pose.position.x = t.transform.translation.x
+        pose.pose.position.y = t.transform.translation.y
+        pose.pose.position.z = t.transform.translation.z
+  
+        pose.pose.orientation.w = 1.0
+        pose.pose.orientation.x = 0.0
+        pose.pose.orientation.y = 0.0
+        pose.pose.orientation.z = 0.0 
+        
+        # Create the custom targetROI message
+        roi_msg = targetROI()
+        roi_msg.header.stamp = rospy.Time.now()
+        roi_msg.header.frame_id = "map"
+        roi_msg.target_id = target_id
+        roi_msg.target_type = target_type
+        roi_msg.pose = pose
+        
+        # Publish the targetROI message
+        pub_roi.publish(roi_msg)
+        rospy.loginfo(f"ROI coordinates sent for target {target_id} with type {target_type}")
+        
+    except (tf2_ros.LookupException, tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException) as e:
+        rospy.logwarn(f"Failed to lookup transform for target {target_id}: {e}")
+
+if __name__ == '__main__':
+    rospy.init_node('tf2_listener')
+
+    # Setup subscriber for target_msgs (should work now)
+    sub_found = rospy.Subscriber('/emulated_uav/target_found', target_msgs, callback_target_found)
+
+    # Create a listener
+    # This catches all messages sent using TF2
+    tfBuffer = tf2_ros.Buffer()
+    tfln = tf2_ros.TransformListener(tfBuffer)
+
+    rospy.loginfo("tf2_listener running.")
+
+    # Publisher for custom targetROI message
+    pub_roi = rospy.Publisher('/target_detection/roi', targetROI, queue_size=2)
+
+    try:
+        rospy.spin()
+    except rospy.exceptions.ROSInterruptException:
+        sub_found.unregister()
+    finally:
+        rospy.loginfo("tf2_listener shutting down")
