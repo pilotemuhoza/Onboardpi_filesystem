@@ -11,6 +11,7 @@ from std_msgs.msg import Time
 from geometry_msgs.msg import TransformStamped
 
 camera_name = "camera"
+target_name = "target"
 
 class ArucoDetector():
     frame_sub_topic = '/camera/raw_image'
@@ -142,7 +143,7 @@ class ArucoDetector():
                 rospy.loginfo(f"Aruco ID: {marker_id[0]} | Center (m): ({center_x_m:.3f},{center_y_m:.3f})")
                 
                 
-                target_name = f"Aruco ID: {marker_id[0]}"
+                #target_name = f"Aruco ID: {marker_id[0]}"
                 
                 time_found = rospy.Time.now()
                 
