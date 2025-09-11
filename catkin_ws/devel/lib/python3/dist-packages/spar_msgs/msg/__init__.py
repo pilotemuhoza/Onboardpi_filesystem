@@ -5,3 +5,4 @@ from ._FlightMotionActionResult import *
 from ._FlightMotionFeedback import *
 from ._FlightMotionGoal import *
 from ._FlightMotionResult import *
+from ._targetROI import *

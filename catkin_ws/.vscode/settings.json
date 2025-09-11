@@ -1,5 +1,6 @@
 {
     "files.associations": {
         "functional": "cpp"
-    }
+    },
+    "cmake.sourceDirectory": "/home/cdrone/catkin_ws/src/breadcrumb"
 }

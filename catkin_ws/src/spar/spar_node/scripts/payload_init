@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+
+import RPi.GPIO as GPIO
+import rospy
+
+# Servo GPIO pin
+
+SERVO_PIN = 13  
+
+# Setup
+GPIO.setmode(GPIO.BCM)  # BCM pin numbering
+GPIO.setup(SERVO_PIN, GPIO.OUT)
+
+# Set PWM frequency for servo (50Hz is standard)
+pwm = GPIO.PWM(SERVO_PIN, 50)
+pwm.start(0)
+
+def set_servo_angle(angle):
+    """
+    Move servo to a given angle.
+    Assumes 0° -> 3% duty cycle and 180° -> 13% duty cycle.
+    """
+    duty = 3 + (angle / 180.0) * 10
+    pwm.ChangeDutyCycle(duty)
+
+def turndatshit():
+    rospy.loginfo("Setting Servo Motor to neutral position")
+    set_servo_angle(90)  # neutral position
+    rospy.sleep(rospy.Duration(0.5))
+    pwm.ChangeDutyCycle(0)
+    input("Press Enter to set for payload 1")
+    set_servo_angle(180)
+    rospy.sleep(rospy.Duration(0.5))
+    pwm.ChangeDutyCycle(0)
+    input("Press Enter to set for payload 2")
+    set_servo_angle(0)
+    rospy.sleep(rospy.Duration(0.5))
+    pwm.ChangeDutyCycle(0)
+    input("Press Enter to set to neutral position")
+    set_servo_angle(90)
+    rospy.sleep(rospy.Duration(0.5))
+    pwm.ChangeDutyCycle(0)
+    
+            
+if __name__ == "__main__":
+    try:
+        rospy.init_node('payload_drop_node')
+        turndatshit()
+    finally:
+        pwm.stop()
+        GPIO.cleanup()

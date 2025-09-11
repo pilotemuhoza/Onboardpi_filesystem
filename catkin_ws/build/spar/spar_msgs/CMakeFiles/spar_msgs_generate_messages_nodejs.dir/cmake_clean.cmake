@@ -6,6 +6,7 @@ file(REMOVE_RECURSE
   "/home/cdrone/catkin_ws/devel/share/gennodejs/ros/spar_msgs/msg/FlightMotionFeedback.js"
   "/home/cdrone/catkin_ws/devel/share/gennodejs/ros/spar_msgs/msg/FlightMotionGoal.js"
   "/home/cdrone/catkin_ws/devel/share/gennodejs/ros/spar_msgs/msg/FlightMotionResult.js"
+  "/home/cdrone/catkin_ws/devel/share/gennodejs/ros/spar_msgs/msg/targetROI.js"
   "CMakeFiles/spar_msgs_generate_messages_nodejs"
 )
 

@@ -6,6 +6,7 @@ file(REMOVE_RECURSE
   "/home/cdrone/catkin_ws/devel/share/common-lisp/ros/spar_msgs/msg/FlightMotionFeedback.lisp"
   "/home/cdrone/catkin_ws/devel/share/common-lisp/ros/spar_msgs/msg/FlightMotionGoal.lisp"
   "/home/cdrone/catkin_ws/devel/share/common-lisp/ros/spar_msgs/msg/FlightMotionResult.lisp"
+  "/home/cdrone/catkin_ws/devel/share/common-lisp/ros/spar_msgs/msg/targetROI.lisp"
   "CMakeFiles/spar_msgs_generate_messages_lisp"
 )
 

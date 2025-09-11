@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- DepthAI Publisher Setup Launch File -->
+  
+  <!-- Parameters -->
+  <arg name="camera_fps" default="20" />
+  <param name="HFOV" type="double" value="42.61" />
+
+  <!-- Main DepthAI Camera Publisher Node -->   
+  <node name="dai_publisher" pkg="depthai_publisher" type="dai_publisher.py" output="screen">
+  </node>
+
+</launch>

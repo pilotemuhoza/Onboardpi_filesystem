@@ -6,6 +6,7 @@ file(REMOVE_RECURSE
   "/home/cdrone/catkin_ws/devel/include/spar_msgs/FlightMotionFeedback.h"
   "/home/cdrone/catkin_ws/devel/include/spar_msgs/FlightMotionGoal.h"
   "/home/cdrone/catkin_ws/devel/include/spar_msgs/FlightMotionResult.h"
+  "/home/cdrone/catkin_ws/devel/include/spar_msgs/targetROI.h"
   "CMakeFiles/spar_msgs_generate_messages_cpp"
 )
 

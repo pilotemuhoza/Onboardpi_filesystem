@@ -68,17 +68,17 @@ install/strip/fast: preinstall/fast
 	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
-# Special rule for the target install/local
-install/local: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local
+# Special rule for the target install
+install: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install
 
-# Special rule for the target install/local
-install/local/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local/fast
+# Special rule for the target install
+install/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install/fast
 
 # Special rule for the target list_install_components
 list_install_components:
@@ -123,17 +123,17 @@ test/fast: test
 
 .PHONY : test/fast
 
-# Special rule for the target install
-install: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install
+# Special rule for the target install/local
+install/local: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local
 
-# Special rule for the target install
-install/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install/fast
+# Special rule for the target install/local
+install/local/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local/fast
 
 # The main all target
 all: cmake_check_build_system
@@ -197,231 +197,6 @@ spar_node_spar/fast:
 	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/spar_node_spar.dir/build.make spar/spar_node/CMakeFiles/spar_node_spar.dir/build
 .PHONY : spar_node_spar/fast
 
-# Convenience name for target.
-spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/rule
-
-# Convenience name for target.
-rosgraph_msgs_generate_messages_nodejs: spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/rule
-
-.PHONY : rosgraph_msgs_generate_messages_nodejs
-
-# fast build rule for target.
-rosgraph_msgs_generate_messages_nodejs/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/build.make spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_nodejs.dir/build
-.PHONY : rosgraph_msgs_generate_messages_nodejs/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/rule
-
-# Convenience name for target.
-actionlib_generate_messages_cpp: spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/rule
-
-.PHONY : actionlib_generate_messages_cpp
-
-# fast build rule for target.
-actionlib_generate_messages_cpp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/build.make spar/spar_node/CMakeFiles/actionlib_generate_messages_cpp.dir/build
-.PHONY : actionlib_generate_messages_cpp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/rule
-
-# Convenience name for target.
-actionlib_generate_messages_eus: spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/rule
-
-.PHONY : actionlib_generate_messages_eus
-
-# fast build rule for target.
-actionlib_generate_messages_eus/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/build.make spar/spar_node/CMakeFiles/actionlib_generate_messages_eus.dir/build
-.PHONY : actionlib_generate_messages_eus/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/rule
-
-# Convenience name for target.
-rosgraph_msgs_generate_messages_lisp: spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/rule
-
-.PHONY : rosgraph_msgs_generate_messages_lisp
-
-# fast build rule for target.
-rosgraph_msgs_generate_messages_lisp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/build.make spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_lisp.dir/build
-.PHONY : rosgraph_msgs_generate_messages_lisp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/rule
-
-# Convenience name for target.
-roscpp_generate_messages_eus: spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/rule
-
-.PHONY : roscpp_generate_messages_eus
-
-# fast build rule for target.
-roscpp_generate_messages_eus/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/build.make spar/spar_node/CMakeFiles/roscpp_generate_messages_eus.dir/build
-.PHONY : roscpp_generate_messages_eus/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/rule
-
-# Convenience name for target.
-actionlib_generate_messages_nodejs: spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/rule
-
-.PHONY : actionlib_generate_messages_nodejs
-
-# fast build rule for target.
-actionlib_generate_messages_nodejs/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/build.make spar/spar_node/CMakeFiles/actionlib_generate_messages_nodejs.dir/build
-.PHONY : actionlib_generate_messages_nodejs/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/rule
-
-# Convenience name for target.
-roscpp_generate_messages_cpp: spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/rule
-
-.PHONY : roscpp_generate_messages_cpp
-
-# fast build rule for target.
-roscpp_generate_messages_cpp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/build.make spar/spar_node/CMakeFiles/roscpp_generate_messages_cpp.dir/build
-.PHONY : roscpp_generate_messages_cpp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/rule
-
-# Convenience name for target.
-rosgraph_msgs_generate_messages_py: spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/rule
-
-.PHONY : rosgraph_msgs_generate_messages_py
-
-# fast build rule for target.
-rosgraph_msgs_generate_messages_py/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/build.make spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_py.dir/build
-.PHONY : rosgraph_msgs_generate_messages_py/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/rule
-
-# Convenience name for target.
-roscpp_generate_messages_lisp: spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/rule
-
-.PHONY : roscpp_generate_messages_lisp
-
-# fast build rule for target.
-roscpp_generate_messages_lisp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/build.make spar/spar_node/CMakeFiles/roscpp_generate_messages_lisp.dir/build
-.PHONY : roscpp_generate_messages_lisp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
-
-# Convenience name for target.
-rosgraph_msgs_generate_messages_cpp: spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
-
-.PHONY : rosgraph_msgs_generate_messages_cpp
-
-# fast build rule for target.
-rosgraph_msgs_generate_messages_cpp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/build.make spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/build
-.PHONY : rosgraph_msgs_generate_messages_cpp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/rule
-
-# Convenience name for target.
-roscpp_generate_messages_nodejs: spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/rule
-
-.PHONY : roscpp_generate_messages_nodejs
-
-# fast build rule for target.
-roscpp_generate_messages_nodejs/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/build.make spar/spar_node/CMakeFiles/roscpp_generate_messages_nodejs.dir/build
-.PHONY : roscpp_generate_messages_nodejs/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/rule
-
-# Convenience name for target.
-actionlib_generate_messages_lisp: spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/rule
-
-.PHONY : actionlib_generate_messages_lisp
-
-# fast build rule for target.
-actionlib_generate_messages_lisp/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/build.make spar/spar_node/CMakeFiles/actionlib_generate_messages_lisp.dir/build
-.PHONY : actionlib_generate_messages_lisp/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/rule
-
-# Convenience name for target.
-roscpp_generate_messages_py: spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/rule
-
-.PHONY : roscpp_generate_messages_py
-
-# fast build rule for target.
-roscpp_generate_messages_py/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/build.make spar/spar_node/CMakeFiles/roscpp_generate_messages_py.dir/build
-.PHONY : roscpp_generate_messages_py/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/rule
-
-# Convenience name for target.
-actionlib_generate_messages_py: spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/rule
-
-.PHONY : actionlib_generate_messages_py
-
-# fast build rule for target.
-actionlib_generate_messages_py/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/build.make spar/spar_node/CMakeFiles/actionlib_generate_messages_py.dir/build
-.PHONY : actionlib_generate_messages_py/fast
-
-# Convenience name for target.
-spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/rule:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/rule
-.PHONY : spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/rule
-
-# Convenience name for target.
-rosgraph_msgs_generate_messages_eus: spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/rule
-
-.PHONY : rosgraph_msgs_generate_messages_eus
-
-# fast build rule for target.
-rosgraph_msgs_generate_messages_eus/fast:
-	cd /home/cdrone/catkin_ws/build && $(MAKE) -f spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/build.make spar/spar_node/CMakeFiles/rosgraph_msgs_generate_messages_eus.dir/build
-.PHONY : rosgraph_msgs_generate_messages_eus/fast
-
 src/spar_node.o: src/spar_node.cpp.o
 
 .PHONY : src/spar_node.o
@@ -483,29 +258,14 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... install/strip"
-	@echo "... install/local"
+	@echo "... install"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
 	@echo "... test"
 	@echo "... spar_node"
+	@echo "... install/local"
 	@echo "... spar_node_spar"
-	@echo "... rosgraph_msgs_generate_messages_nodejs"
-	@echo "... actionlib_generate_messages_cpp"
-	@echo "... actionlib_generate_messages_eus"
-	@echo "... rosgraph_msgs_generate_messages_lisp"
-	@echo "... roscpp_generate_messages_eus"
-	@echo "... actionlib_generate_messages_nodejs"
-	@echo "... roscpp_generate_messages_cpp"
-	@echo "... rosgraph_msgs_generate_messages_py"
-	@echo "... roscpp_generate_messages_lisp"
-	@echo "... install"
-	@echo "... rosgraph_msgs_generate_messages_cpp"
-	@echo "... roscpp_generate_messages_nodejs"
-	@echo "... actionlib_generate_messages_lisp"
-	@echo "... roscpp_generate_messages_py"
-	@echo "... actionlib_generate_messages_py"
-	@echo "... rosgraph_msgs_generate_messages_eus"
 	@echo "... src/spar_node.o"
 	@echo "... src/spar_node.i"
 	@echo "... src/spar_node.s"

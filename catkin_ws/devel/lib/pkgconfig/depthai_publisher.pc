@@ -3,6 +3,6 @@ prefix=/home/cdrone/catkin_ws/devel
 Name: depthai_publisher
 Description: Description of depthai_publisher
 Version: 0.0.0
-Cflags: 
+Cflags: -I/home/cdrone/catkin_ws/devel/include
 Libs: -L${prefix}/lib 
-Requires: 
+Requires: roscpp rospy std_msgs message_runtime

@@ -153,24 +153,24 @@ with dai.Device(pipeline) as device:
             annotated_frame = processFrame("rgb", frame, detections)
 
             try:
-            	raw_ros_image = bridge.cv2_to_imgmsg(frame, "bgr8")
-            	raw_ros_image.header.stamp = rospy.Time.now()
-            	raw_ros_image.header.frame_id = "camera_frame"
-            	
-            	raw_image_pub.publish(raw_ros_image)
-            	
+                raw_ros_image = bridge.cv2_to_imgmsg(frame, "bgr8")
+                raw_ros_image.header.stamp = rospy.Time.now()
+                raw_ros_image.header.frame_id = "camera_frame"
+            
+                raw_image_pub.publish(raw_ros_image)
+            
             except Exception as e:
-            	rospy.logerr(f"Failed to publish raw image: {e}")
+                rospy.logerr(f"Failed to publish raw image: {e}")
             
             try:
-            	ros_image = bridge.cv2_to_imgmsg(annotated_frame, "bgr8")
-            	ros_image.header.stamp = rospy.Time.now()
-            	ros_image.header.frame_id = "camera_frame"
-            	
-            	image_pub.publish(ros_image)
+                ros_image = bridge.cv2_to_imgmsg(annotated_frame, "bgr8")
+                ros_image.header.stamp = rospy.Time.now()
+                ros_image.header.frame_id = "camera_frame"
+            
+                image_pub.publish(ros_image)
 
             except Exception as e:
-            	rospy.logerr(f"Failed to publish image: {e}")
+                rospy.logerr(f"Failed to publish image: {e}")
 
         if cv2.waitKey(1) == ord('q'):
             break

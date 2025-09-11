@@ -102,6 +102,17 @@ list_install_components/fast: list_install_components
 
 .PHONY : list_install_components/fast
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running tests..."
+	/usr/bin/ctest --force-new-ctest-process $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+
+.PHONY : test/fast
+
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running CMake to regenerate build system..."
@@ -123,17 +134,6 @@ edit_cache:
 edit_cache/fast: edit_cache
 
 .PHONY : edit_cache/fast
-
-# Special rule for the target test
-test:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running tests..."
-	/usr/bin/ctest --force-new-ctest-process $(ARGS)
-.PHONY : test
-
-# Special rule for the target test
-test/fast: test
-
-.PHONY : test/fast
 
 # The main all target
 all: cmake_check_build_system
@@ -167,6 +167,186 @@ depend:
 	cd /home/cdrone/catkin_ws/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/rule
+
+.PHONY : depthai_publisher_generate_messages
+
+# fast build rule for target.
+depthai_publisher_generate_messages/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages.dir/build
+.PHONY : depthai_publisher_generate_messages/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/rule
+
+# Convenience name for target.
+_depthai_publisher_generate_messages_check_deps_target_msgs: depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/rule
+
+.PHONY : _depthai_publisher_generate_messages_check_deps_target_msgs
+
+# fast build rule for target.
+_depthai_publisher_generate_messages_check_deps_target_msgs/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/build.make depthai_publisher/CMakeFiles/_depthai_publisher_generate_messages_check_deps_target_msgs.dir/build
+.PHONY : _depthai_publisher_generate_messages_check_deps_target_msgs/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/rule
+
+# Convenience name for target.
+depthai_publisher_genpy: depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/rule
+
+.PHONY : depthai_publisher_genpy
+
+# fast build rule for target.
+depthai_publisher_genpy/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_genpy.dir/build
+.PHONY : depthai_publisher_genpy/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages_cpp: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/rule
+
+.PHONY : depthai_publisher_generate_messages_cpp
+
+# fast build rule for target.
+depthai_publisher_generate_messages_cpp/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_cpp.dir/build
+.PHONY : depthai_publisher_generate_messages_cpp/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/rule
+
+# Convenience name for target.
+depthai_publisher_gencpp: depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/rule
+
+.PHONY : depthai_publisher_gencpp
+
+# fast build rule for target.
+depthai_publisher_gencpp/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_gencpp.dir/build
+.PHONY : depthai_publisher_gencpp/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages_eus: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/rule
+
+.PHONY : depthai_publisher_generate_messages_eus
+
+# fast build rule for target.
+depthai_publisher_generate_messages_eus/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_eus.dir/build
+.PHONY : depthai_publisher_generate_messages_eus/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/rule
+
+# Convenience name for target.
+depthai_publisher_geneus: depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/rule
+
+.PHONY : depthai_publisher_geneus
+
+# fast build rule for target.
+depthai_publisher_geneus/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_geneus.dir/build
+.PHONY : depthai_publisher_geneus/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages_lisp: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/rule
+
+.PHONY : depthai_publisher_generate_messages_lisp
+
+# fast build rule for target.
+depthai_publisher_generate_messages_lisp/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_lisp.dir/build
+.PHONY : depthai_publisher_generate_messages_lisp/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/rule
+
+# Convenience name for target.
+depthai_publisher_genlisp: depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/rule
+
+.PHONY : depthai_publisher_genlisp
+
+# fast build rule for target.
+depthai_publisher_genlisp/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_genlisp.dir/build
+.PHONY : depthai_publisher_genlisp/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages_nodejs: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/rule
+
+.PHONY : depthai_publisher_generate_messages_nodejs
+
+# fast build rule for target.
+depthai_publisher_generate_messages_nodejs/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_nodejs.dir/build
+.PHONY : depthai_publisher_generate_messages_nodejs/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/rule
+
+# Convenience name for target.
+depthai_publisher_gennodejs: depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/rule
+
+.PHONY : depthai_publisher_gennodejs
+
+# fast build rule for target.
+depthai_publisher_gennodejs/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_gennodejs.dir/build
+.PHONY : depthai_publisher_gennodejs/fast
+
+# Convenience name for target.
+depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/rule:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f CMakeFiles/Makefile2 depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/rule
+.PHONY : depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/rule
+
+# Convenience name for target.
+depthai_publisher_generate_messages_py: depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/rule
+
+.PHONY : depthai_publisher_generate_messages_py
+
+# fast build rule for target.
+depthai_publisher_generate_messages_py/fast:
+	cd /home/cdrone/catkin_ws/build && $(MAKE) -f depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/build.make depthai_publisher/CMakeFiles/depthai_publisher_generate_messages_py.dir/build
+.PHONY : depthai_publisher_generate_messages_py/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -177,9 +357,21 @@ help:
 	@echo "... install/local"
 	@echo "... install"
 	@echo "... list_install_components"
+	@echo "... depthai_publisher_generate_messages"
+	@echo "... test"
+	@echo "... _depthai_publisher_generate_messages_check_deps_target_msgs"
+	@echo "... depthai_publisher_genpy"
+	@echo "... depthai_publisher_generate_messages_cpp"
+	@echo "... depthai_publisher_gencpp"
+	@echo "... depthai_publisher_generate_messages_eus"
+	@echo "... depthai_publisher_geneus"
+	@echo "... depthai_publisher_generate_messages_lisp"
+	@echo "... depthai_publisher_genlisp"
+	@echo "... depthai_publisher_generate_messages_nodejs"
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
-	@echo "... test"
+	@echo "... depthai_publisher_gennodejs"
+	@echo "... depthai_publisher_generate_messages_py"
 .PHONY : help
 
 

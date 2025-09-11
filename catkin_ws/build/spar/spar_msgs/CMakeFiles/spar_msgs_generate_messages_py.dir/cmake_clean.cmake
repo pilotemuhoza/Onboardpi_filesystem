@@ -7,6 +7,7 @@ file(REMOVE_RECURSE
   "/home/cdrone/catkin_ws/devel/lib/python3/dist-packages/spar_msgs/msg/_FlightMotionGoal.py"
   "/home/cdrone/catkin_ws/devel/lib/python3/dist-packages/spar_msgs/msg/_FlightMotionResult.py"
   "/home/cdrone/catkin_ws/devel/lib/python3/dist-packages/spar_msgs/msg/__init__.py"
+  "/home/cdrone/catkin_ws/devel/lib/python3/dist-packages/spar_msgs/msg/_targetROI.py"
   "CMakeFiles/spar_msgs_generate_messages_py"
 )
 

@@ -7,6 +7,7 @@ file(REMOVE_RECURSE
   "/home/cdrone/catkin_ws/devel/share/roseus/ros/spar_msgs/msg/FlightMotionFeedback.l"
   "/home/cdrone/catkin_ws/devel/share/roseus/ros/spar_msgs/msg/FlightMotionGoal.l"
   "/home/cdrone/catkin_ws/devel/share/roseus/ros/spar_msgs/msg/FlightMotionResult.l"
+  "/home/cdrone/catkin_ws/devel/share/roseus/ros/spar_msgs/msg/targetROI.l"
   "CMakeFiles/spar_msgs_generate_messages_eus"
 )
 

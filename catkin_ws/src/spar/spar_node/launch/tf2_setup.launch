@@ -1,0 +1,10 @@
+<launch>
+    <param name="CameraToDroneZ" type="double" value="0.15" />
+    <param name="HFOV" type="double" value="42.61" />
+    <!-- TF2 Listener with Visualization -->
+    <node pkg="spar_node" type="tf2_listener_target_mod" name="tf2_listener_target_mod" output="screen"/>
+
+    <!-- TF2 Broadcaster Frames -->
+    <node pkg="spar_node" type="tf2_broadcaster_frames" name="tf2_broadcaster_frames" output="screen"/>
+    
+</launch>

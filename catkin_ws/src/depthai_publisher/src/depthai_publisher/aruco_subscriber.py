@@ -4,14 +4,17 @@ import cv2
 import rospy
 from sensor_msgs.msg import CompressedImage, Image
 from cv_bridge import CvBridge, CvBridgeError
+from std_msgs.msg import Header
 import numpy as np
 import math
 import tf2_ros
 from std_msgs.msg import Time
 from geometry_msgs.msg import TransformStamped
 
+# Import your custom message
+from depthai_publisher.msg import target_msgs
+
 camera_name = "camera"
-target_name = "target"
 
 class ArucoDetector():
     frame_sub_topic = '/camera/raw_image'
@@ -20,13 +23,16 @@ class ArucoDetector():
     def __init__(self):
         # New-style dictionary and parameters
         self.dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_5X5_100)
-        self.parameters = cv2.aruco.DetectorParameters()
-        self.detector = cv2.aruco.ArucoDetector(self.dictionary, self.parameters)
+        # In your aruco_subscriber.py, line 26:
+        # For OpenCV 4.2.0 - use old API only
+        self.parameters = cv2.aruco.DetectorParameters_create()
 
         self.aruco_pub = rospy.Publisher(
             '/processed_aruco/image/compressed', CompressedImage, queue_size=10)
         self.tfbr = tf2_ros.TransformBroadcaster()
-        self.pub_found = rospy.Publisher('/emulated_uav/target_found', Time, queue_size=10)
+        self.survey_alt = rospy.get_param('surveyAlt', 2)
+        # Publisher for target_msgs
+        self.pub_found = rospy.Publisher('/emulated_uav/target_found', target_msgs, queue_size=10)
      
         self.br = CvBridge()
 
@@ -97,8 +103,7 @@ class ArucoDetector():
         """
         HFOV = 42.61  # degrees
         res_x = 416
-        survey_alt = rospy.get_param('surveyAlt', 1.85)
-        groundWidth = 2 * survey_alt * math.tan(math.radians(HFOV / 2))
+        groundWidth = 2 * self.survey_alt * math.tan(math.radians(HFOV / 2))
         cmpp = groundWidth * 100 / res_x
         return cmpp / 100 * coordinate
     
@@ -106,7 +111,8 @@ class ArucoDetector():
         # Get frame dimensions
         height, width = frame.shape[:2]
         
-        marker_corners, marker_ids, _ = self.detector.detectMarkers(frame)
+        marker_corners, marker_ids, _ = cv2.aruco.detectMarkers(
+            frame, self.dictionary, parameters=self.parameters)
 
         if marker_ids is not None:
             for (marker_corner, marker_id) in zip(marker_corners, marker_ids):
@@ -142,28 +148,33 @@ class ArucoDetector():
                 rospy.loginfo(f"Aruco ID: {marker_id[0]} | Center (center-origin px): ({center_x},{center_y})")
                 rospy.loginfo(f"Aruco ID: {marker_id[0]} | Center (m): ({center_x_m:.3f},{center_y_m:.3f})")
                 
-                
-                #target_name = f"Aruco ID: {marker_id[0]}"
-                
+                # SIMPLIFIED: Always publish every detection, no filtering here
                 time_found = rospy.Time.now()
                 
                 t = TransformStamped()
                 t.header.stamp = time_found
                 t.header.frame_id = camera_name
-                t.child_frame_id = target_name
+                t.child_frame_id = f"aruco_{marker_id[0]}"
 
                 # Use the center-origin coordinates in meters for the transform
-                # Note: You may need to adjust the coordinate mapping based on your robot's coordinate system
                 t.transform.translation.x = -center_x_m  # Negative because camera frame convention
-                t.transform.translation.y = center_y_m   # Positive Y is now upward in our system
-                t.transform.translation.z = 1.5 - 0.15
+                t.transform.translation.y = center_y_m   # Positive Y is upward in our system
+                t.transform.translation.z = self.survey_alt - 0.15
                 t.transform.rotation.x = 0.0
                 t.transform.rotation.y = 0.0
                 t.transform.rotation.z = 0.0
                 t.transform.rotation.w = 1.0
                 
                 self.tfbr.sendTransform(t)
-                self.pub_found.publish(time_found)
+                
+                # Create and publish target_msgs message
+                target_msg = target_msgs()
+                target_msg.header.stamp = time_found
+                target_msg.header.frame_id = camera_name
+                target_msg.target_id = marker_id[0]
+                target_msg.target_type = "aruco"
+                
+                self.pub_found.publish(target_msg)
                 
         return frame
 

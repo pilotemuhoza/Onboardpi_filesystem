@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Launch file for YOLO detection and ArUco subscriber -->
+    
+    <!-- YOLO Detection Node -->
+    <node name="yolo_detector" pkg="depthai_publisher" type="main_api_wip2.py" output="screen"></node>
+
+    <!-- ArUco Subscriber Node -->
+    <node name="aruco_listener" pkg="depthai_publisher" type="aruco_subscriber" output="screen"></node>
+
+</launch>

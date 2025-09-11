@@ -1,6 +1,0 @@
-#!/usr/bin/env python3
-
-from YOLO_deployment import main_api_wip
-
-if __name__ == '__main__':
-    main_api_wip.main()
